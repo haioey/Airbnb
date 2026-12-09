@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/Button";
 import { Card, CardStarIcon } from "@/components/Card";
-import { DropDownOpen } from "@/components/DropDown";
 import { Link } from "@/components/Link";
 import { Navigation } from "@/components/Navigation";
 import logoDark from "../../my-assets/images/airbnb-logo-dark.png";
@@ -31,54 +30,28 @@ const FEATURES = [
 
 export default function ListingDetail() {
   const [galleryOpen, setGalleryOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [checkIn, setCheckIn] = useState("2025-02-06");
+  const [checkOut, setCheckOut] = useState("2025-02-11");
+
+  const nights = Math.max(
+    1,
+    Math.round((new Date(checkOut).getTime() - new Date(checkIn).getTime()) / (1000 * 60 * 60 * 24)) || 1,
+  );
+  const subtotal = 500 * nights;
+  const discount = 300;
+  const cleaning = 200;
+  const total = subtotal - discount + cleaning;
 
   return (
     <div className="detail-page">
-      <div style={{ position: "relative" }}>
-        <Navigation
-          variant="main"
-          brand={
-            <a href="/" onClick={(e) => { e.preventDefault(); window.location.assign("/"); }}>
-              <img src={logoDark} alt="airbnb" style={{ height: 32, width: "auto", objectFit: "contain", display: "block" }} />
-            </a>
-          }
-          actions={
-            <>
-              <button type="button" className="ds-navigation__host">Become a Host</button>
-              <button type="button" className="ds-navigation__globe" aria-label="Language">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <circle cx="8" cy="8" r="6.5" />
-                  <ellipse cx="8" cy="8" rx="3" ry="6.5" />
-                  <path d="M1.5 8h13" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                className="ds-navigation__profile"
-                aria-label="Account menu"
-                onClick={() => setMenuOpen((v) => !v)}
-              >
-                <svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-                  <path d="M1 1h12M1 5h12M1 9h12" />
-                </svg>
-                <span className="ds-navigation__avatar">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                    <circle cx="8" cy="5.5" r="2.5" />
-                    <path d="M3 13.5c0-2.5 2.2-4 5-4s5 1.5 5 4" />
-                  </svg>
-                  <span className="ds-navigation__status-dot" aria-hidden="true" />
-                </span>
-              </button>
-            </>
-          }
-        />
-        {menuOpen && (
-          <div style={{ position: "absolute", top: 72, right: 40, zIndex: 30 }}>
-            <DropDownOpen onAction={() => setMenuOpen(false)} />
-          </div>
-        )}
-      </div>
+      <Navigation
+        variant="main"
+        brand={
+          <a href="/" onClick={(e) => { e.preventDefault(); window.location.assign("/"); }}>
+            <img src={logoDark} alt="airbnb" style={{ height: 32, width: "auto", objectFit: "contain", display: "block" }} />
+          </a>
+        }
+      />
 
       <main className="detail-container">
         {/* 5-Photo Collage Gallery */}
@@ -210,14 +183,25 @@ export default function ListingDetail() {
 
               <div className="ds-card__picker">
                 <div className="ds-card__picker-grid">
-                  <div className="ds-card__picker-cell">
+                  <label className="ds-card__picker-cell" style={{ cursor: "pointer" }}>
                     <span className="ds-card__picker-label">CHECK-IN</span>
-                    <span className="ds-card__picker-value">2/6/2025</span>
-                  </div>
-                  <div className="ds-card__picker-cell">
+                    <input
+                      type="date"
+                      className="detail-date-input"
+                      value={checkIn}
+                      onChange={(e) => setCheckIn(e.target.value)}
+                    />
+                  </label>
+                  <label className="ds-card__picker-cell" style={{ cursor: "pointer" }}>
                     <span className="ds-card__picker-label">CHECKOUT</span>
-                    <span className="ds-card__picker-value">2/11/2025</span>
-                  </div>
+                    <input
+                      type="date"
+                      className="detail-date-input"
+                      value={checkOut}
+                      min={checkIn}
+                      onChange={(e) => setCheckOut(e.target.value)}
+                    />
+                  </label>
                 </div>
                 <div className="ds-card__picker-cell">
                   <span className="ds-card__picker-label">GUESTS</span>
@@ -237,16 +221,16 @@ export default function ListingDetail() {
 
               <div className="ds-card__fee-list">
                 <div className="ds-card__fee-row">
-                  <span className="ds-card__fee-label">$500 x 5 nights</span>
-                  <span>$2,500</span>
+                  <span className="ds-card__fee-label">$500 x {nights} {nights === 1 ? "night" : "nights"}</span>
+                  <span>${subtotal.toLocaleString()}</span>
                 </div>
                 <div className="ds-card__fee-row">
                   <span className="ds-card__fee-label">Long stay discount</span>
-                  <span className="ds-card__fee-discount">-$300</span>
+                  <span className="ds-card__fee-discount">-${discount}</span>
                 </div>
                 <div className="ds-card__fee-row">
                   <span className="ds-card__fee-label">Cleaning fee</span>
-                  <span>$200</span>
+                  <span>${cleaning}</span>
                 </div>
                 <div className="ds-card__fee-row">
                   <span className="ds-card__fee-label">Service fee</span>
@@ -256,7 +240,7 @@ export default function ListingDetail() {
               <hr className="ds-card__divider" />
               <div className="ds-card__total-row">
                 <span>Total before taxes</span>
-                <span>$2,400</span>
+                <span>${total.toLocaleString()}</span>
               </div>
             </Card>
             <Link variant="subtle" size="sm" href="#report">

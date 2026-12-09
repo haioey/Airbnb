@@ -279,6 +279,18 @@
   height: 51px !important;
 }
 
+.detail-date-input {
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--text-body-2);
+  color: var(--color-neutral-08);
+  padding: 0;
+  width: 100%;
+  cursor: pointer;
+}
+
 .detail-modal-backdrop {
   position: fixed;
   inset: 0;

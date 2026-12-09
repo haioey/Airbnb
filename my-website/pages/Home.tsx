@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Button } from "@/components/Button";
 import { Card, CardStarIcon } from "@/components/Card";
 import { Chips } from "@/components/Chips";
-import { DropDownOpen } from "@/components/DropDown";
 import { Link } from "@/components/Link";
 import heroBeachVilla from "../../my-assets/images/hero-beach-villa.png";
 import logoWhite from "../../my-assets/images/Airbnb-logo-White.png";
@@ -100,8 +99,11 @@ export default function Home() {
   const [activeFilter, setActiveFilter] = useState("Hotels");
   const [activeGetawayTab, setActiveGetawayTab] = useState("Popular");
   const [savedIds, setSavedIds] = useState<number[]>([]);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [langOpen, setLangOpen] = useState(false);
+  const [where, setWhere] = useState("");
+  const [checkIn, setCheckIn] = useState("");
+  const [checkOut, setCheckOut] = useState("");
+  const [guests, setGuests] = useState(1);
+  const [whoOpen, setWhoOpen] = useState(false);
 
   const toggleSave = (id: number) => {
     setSavedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -118,34 +120,16 @@ export default function Home() {
           <a href="/" onClick={(e) => { e.preventDefault(); window.location.assign("/"); }}>
             <img src={logoWhite} alt="airbnb" className="home-hero__logo" />
           </a>
-          <div className="home-hero__actions" style={{ position: "relative" }}>
+          <div className="home-hero__actions">
             <button type="button" className="home-hero__host">Become a Host</button>
-            <button
-              type="button"
-              className="home-hero__globe"
-              aria-label="Language"
-              aria-expanded={langOpen}
-              onClick={() => {
-                setLangOpen((v) => !v);
-                setMenuOpen(false);
-              }}
-            >
+            <button type="button" className="home-hero__globe" aria-label="Language">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                 <circle cx="8" cy="8" r="6.5" />
                 <ellipse cx="8" cy="8" rx="3" ry="6.5" />
                 <path d="M1.5 8h13" />
               </svg>
             </button>
-            <button
-              type="button"
-              className="home-hero__profile"
-              aria-label="Account menu"
-              aria-expanded={menuOpen}
-              onClick={() => {
-                setMenuOpen((v) => !v);
-                setLangOpen(false);
-              }}
-            >
+            <button type="button" className="home-hero__profile" aria-label="Account menu">
               <svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
                 <path d="M1 1h12M1 5h12M1 9h12" />
               </svg>
@@ -157,42 +141,46 @@ export default function Home() {
                 <span className="home-hero__dot" aria-hidden="true" />
               </span>
             </button>
-            {menuOpen && (
-              <div style={{ position: "absolute", top: 48, right: 0, zIndex: 30 }}>
-                <DropDownOpen onAction={() => setMenuOpen(false)} />
-              </div>
-            )}
-            {langOpen && (
-              <div className="home-lang-popover" role="menu">
-                <button type="button" className="ds-drop-down-open__item ds-drop-down-open__item--bold" onClick={() => setLangOpen(false)}>
-                  English (US) · ₩ KRW
-                </button>
-                <button type="button" className="ds-drop-down-open__item" onClick={() => setLangOpen(false)}>
-                  한국어 · ₩ KRW
-                </button>
-              </div>
-            )}
           </div>
         </header>
 
         <div className="home-hero__content">
           <h1 className="home-hero__title">Start Your Trip with Airbnb</h1>
           <div className="home-hero__search" role="search" aria-label="Search stays">
-            <button type="button" className="home-hero__seg">
+            <label className="home-hero__seg">
               <span className="home-hero__seg-label">Where</span>
-              <span className="home-hero__seg-placeholder">Search destinations</span>
-            </button>
-            <button type="button" className="home-hero__seg">
+              <input
+                type="text"
+                className="home-hero__input"
+                placeholder="Search destinations"
+                value={where}
+                onChange={(e) => setWhere(e.target.value)}
+              />
+            </label>
+            <label className="home-hero__seg">
               <span className="home-hero__seg-label">Check-in</span>
-              <span className="home-hero__seg-placeholder">Add dates</span>
-            </button>
-            <button type="button" className="home-hero__seg">
+              <input
+                type="date"
+                className="home-hero__input"
+                value={checkIn}
+                onChange={(e) => setCheckIn(e.target.value)}
+              />
+            </label>
+            <label className="home-hero__seg">
               <span className="home-hero__seg-label">Check-out</span>
-              <span className="home-hero__seg-placeholder">Add dates</span>
-            </button>
-            <button type="button" className="home-hero__seg">
+              <input
+                type="date"
+                className="home-hero__input"
+                value={checkOut}
+                min={checkIn || undefined}
+                onChange={(e) => setCheckOut(e.target.value)}
+              />
+            </label>
+            <button type="button" className="home-hero__seg" onClick={() => setWhoOpen((v) => !v)}>
               <span className="home-hero__seg-label">Who</span>
-              <span className="home-hero__seg-placeholder">Add guests</span>
+              <span className="home-hero__seg-placeholder">
+                {guests > 0 ? `${guests} ${guests === 1 ? "guest" : "guests"}` : "Add guests"}
+              </span>
             </button>
             <button type="button" className="home-hero__search-btn" aria-label="Search">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -200,6 +188,14 @@ export default function Home() {
                 <path d="M10.5 10.5L14 14" />
               </svg>
             </button>
+            {whoOpen && (
+              <div className="home-hero__who-popover">
+                <span style={{ fontSize: 14, fontWeight: 600 }}>Guests</span>
+                <button type="button" className="home-hero__stepper-btn" onClick={() => setGuests((g) => Math.max(1, g - 1))}>−</button>
+                <span style={{ minWidth: 18, textAlign: "center", fontWeight: 600 }}>{guests}</span>
+                <button type="button" className="home-hero__stepper-btn" onClick={() => setGuests((g) => Math.min(12, g + 1))}>+</button>
+              </div>
+            )}
           </div>
         </div>
       </section>
