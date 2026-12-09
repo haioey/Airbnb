@@ -1,0 +1,82 @@
+/* DropDown — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+.ds-drop-down {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 3);
+  border: var(--border-width-thin) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Hover — no visual change in border per source */
+.ds-drop-down:hover {
+  border-color: var(--color-border-strong);
+}
+
+/* Focus — 2px border */
+.ds-drop-down:focus-visible {
+  border-width: var(--border-width-thick);
+  border-color: var(--color-focus-ring);
+  outline: none;
+}
+
+/* With label — adds label above */
+.ds-drop-down__label {
+  font-size: var(--text-type-body-copy-12pt-regular);
+  color: var(--color-text-secondary);
+  margin-bottom: calc(var(--spacing) * 1);
+}
+
+/* Content row — flex with space-between */
+.ds-drop-down__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: calc(var(--spacing) * 4);
+}
+
+/* With left icon — adds icon on left, changes padding */
+.ds-drop-down[data-has-left-icon="true"] {
+  padding: calc(var(--spacing) * 4);
+}
+
+.ds-drop-down__left-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-drop-down__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-drop-down__chevron {
+  flex-shrink: 0;
+  color: var(--color-text);
+}
+
+/* Loading state — shows ellipses */
+.ds-drop-down__ellipses {
+  display: none;
+}
+
+.ds-drop-down[data-loading="true"] .ds-drop-down__text {
+  display: none;
+}
+
+.ds-drop-down[data-loading="true"] .ds-drop-down__ellipses {
+  display: block;
+}

@@ -1,0 +1,59 @@
+/* MapChip — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+.ds-map-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2);
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  line-height: normal;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-elevation-02);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+/* Hover — slightly larger, no state change */
+.ds-map-chip:hover {
+  transform: scale(1.05);
+}
+
+/* Pressed — dark bg, white text */
+.ds-map-chip:active {
+  background: var(--color-text);
+  color: var(--color-on-primary);
+}
+
+/* Focus ring for accessibility */
+.ds-map-chip:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-primary);
+  outline-offset: calc(var(--spacing) * 0.5);
+}
+
+/* Selected — dark bg, white text (persistent) */
+.ds-map-chip[data-state="selected"] {
+  background: var(--color-text);
+  color: var(--color-on-primary);
+}
+
+/* Viewed — grey bg, border (persistent) */
+.ds-map-chip[data-state="viewed"] {
+  background: var(--color-surface-viewed);
+  border-color: var(--color-border-strong);
+  box-shadow: none;
+}
+
+/* Favorited — wider, with heart icon (persistent) */
+.ds-map-chip[data-state="favorited"] {
+  padding-right: calc(var(--spacing) * 3);
+}
+
+.ds-map-chip__heart {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}

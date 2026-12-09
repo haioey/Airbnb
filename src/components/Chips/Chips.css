@@ -1,0 +1,50 @@
+/* Chips — semantic/layout 토큰만 참조한다. */
+.ds-chips {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--spacing) * 10);
+  padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 5);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.ds-chips:hover:not(:disabled) {
+  border-color: var(--color-focus-ring);
+}
+
+.ds-chips:active:not(:disabled) {
+  border-color: var(--color-focus-ring);
+  transform: scale(0.9);
+}
+
+.ds-chips--selected {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.ds-chips:focus-visible {
+  border-color: var(--color-focus-ring);
+  outline: var(--border-width-thin) solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ds-chips:disabled {
+  background-color: var(--color-bg);
+  border-color: var(--color-border);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}

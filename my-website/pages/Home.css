@@ -1,0 +1,646 @@
+/* Home (/) — Warm stone gray (#F4F4F2), editorial Serif headings + SF Pro body */
+.home-page {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+.home-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 80px;
+}
+
+.home-serif {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* ── 1. Hero & Transparent Top Nav ── */
+.home-hero {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.home-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.home-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 28, 28, 0.35) 0%,
+    rgba(28, 28, 28, 0.12) 45%,
+    rgba(28, 28, 28, 0.55) 100%
+  );
+  z-index: 1;
+}
+
+.home-hero__nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 80px;
+}
+
+.home-hero__logo {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+
+.home-hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.home-hero__host {
+  background: transparent;
+  border: 0;
+  color: var(--color-on-primary);
+  font-size: 14px;
+  font-weight: 590;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: var(--radius-full);
+}
+
+.home-hero__host:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.home-hero__globe {
+  background: transparent;
+  border: 0;
+  color: var(--color-on-primary);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.home-hero__profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 2px 5px 2px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.home-hero__avatar {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-full);
+  background: var(--color-text-secondary);
+  color: var(--color-on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-hero__dot {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-02);
+  border: 1.5px solid var(--color-surface);
+}
+
+.home-hero__content {
+  position: relative;
+  z-index: 2;
+  padding: 0 80px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.home-hero__title {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-on-primary);
+  margin: 0;
+}
+
+.home-hero__search {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.2fr auto;
+  align-items: center;
+  height: 76px;
+  padding: 0 12px 0 28px;
+  border-radius: 25px;
+  background: rgba(24, 27, 26, 0.76);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(244, 244, 242, 0.26);
+}
+
+.home-hero__seg {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-right: 16px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.home-hero__seg + .home-hero__seg {
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  padding-left: 20px;
+}
+
+.home-hero__seg-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-on-primary);
+}
+
+.home-hero__seg-placeholder {
+  font-size: 14px;
+  color: rgba(244, 244, 242, 0.78);
+}
+
+.home-hero__search-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* ── 2. Service Category Bar ── */
+.home-services {
+  padding: 20px 0 16px;
+}
+
+.home-services__bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 6px;
+  gap: 6px;
+}
+
+.home-services__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 72px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.home-services__tab--active {
+  background: var(--color-accent-01);
+  font-weight: 600;
+}
+
+.home-services__icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* ── 3. Your Reservations ── */
+.home-reservations {
+  padding: 40px 0;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.home-reservations__left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding-top: 8px;
+}
+
+.home-reservations__title {
+  font-size: 36px;
+  line-height: 1.1;
+}
+
+.home-pill-cta {
+  border-radius: var(--radius-full) !important;
+  padding: 12px 24px !important;
+  height: 48px !important;
+}
+
+.home-reservations__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.home-res-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 0;
+  box-shadow: none;
+}
+
+.home-res-card__media {
+  position: relative;
+  aspect-ratio: 4 / 4.2;
+  background: var(--color-neutral-02);
+  overflow: hidden;
+}
+
+.home-res-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-res-card__badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-error-02);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.home-res-card__body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.home-res-card__kicker {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.home-res-card__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.home-res-card__code {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+/* ── 4. Stay in Seoul ── */
+.home-seoul {
+  padding: 28px 0 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.home-seoul__title {
+  font-size: 32px;
+  line-height: 1.15;
+}
+
+.home-seoul__filters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 160px;
+  gap: 14px;
+  align-items: center;
+}
+
+.home-filter-pill {
+  height: 52px;
+  padding: 0 20px;
+  border-radius: 13px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.home-filter-pill--active,
+.home-filter-pill:hover {
+  border-color: var(--color-primary);
+  font-weight: 600;
+}
+
+.home-seoul__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.home-stay-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: none;
+  cursor: pointer;
+  transition: box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.home-stay-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.home-stay-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.home-stay-card__place {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.home-stay-card__sub {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin: 2px 0 0;
+}
+
+.home-stay-card__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.home-stay-card__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-viewed);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.home-stay-card__price {
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.home-stay-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10.5;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-neutral-02);
+}
+
+.home-stay-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-stay-card__heart {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.85);
+  border: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.home-stay-card__date {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.home-stay-card__dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+}
+
+.home-stay-card__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  opacity: 0.65;
+}
+
+.home-stay-card__dot--active {
+  opacity: 1;
+}
+
+/* ── 5. Getaways & Footer ── */
+.home-footer-band {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-viewed);
+  padding: 48px 0 32px;
+}
+
+.home-getaways__heading {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+.home-getaways__tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 24px;
+  overflow-x: auto;
+}
+
+.home-getaways__tab {
+  padding: 0 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.home-getaways__tab--active {
+  color: var(--color-text);
+  border-bottom-color: var(--color-text);
+  font-weight: 600;
+}
+
+.home-getaways__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px 24px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.home-getaways__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.home-getaways__city {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.home-getaways__type {
+  color: var(--color-text-secondary);
+}
+
+.home-footer__cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.home-footer__col-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 14px;
+}
+
+.home-footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.home-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-footer__meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (max-width: 1100px) {
+  .home-container,
+  .home-hero__nav,
+  .home-hero__content {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .home-reservations {
+    grid-template-columns: 1fr;
+  }
+  .home-reservations__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .home-seoul__filters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .home-seoul__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .home-getaways__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

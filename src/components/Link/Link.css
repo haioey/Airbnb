@@ -1,0 +1,86 @@
+/* Link — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Figma 238:2309 "Links" — two types: subtle (dark, underline on focus) and legal (blue, always underlined). */
+.ds-link {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  line-height: normal;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 0;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+/* Subtle Link: dark text, no underline by default (except Small), underline on focus */
+.ds-link--subtle {
+  color: var(--color-text);
+}
+
+.ds-link--subtle.ds-link--sm {
+  font-size: var(--text-type-body-copy-12pt-regular);
+  text-decoration: underline;
+}
+
+.ds-link--subtle.ds-link--md {
+  font-size: var(--text-body-2);
+  text-decoration: none;
+}
+
+/* Legal Link: blue text, always underlined */
+.ds-link--legal {
+  color: var(--color-info);
+  text-decoration: underline;
+  font-size: var(--text-type-body-copy-12pt-regular);
+}
+
+/* Focus: 1px outline ring matching Figma 238:2312/2319/2327/2331 */
+.ds-link:focus-visible {
+  outline: var(--border-width-thin) solid currentColor;
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.ds-link--legal:focus-visible {
+  border-radius: 2px;
+}
+
+/* Hover: no visual change per source (no hover state in Figma) */
+.ds-link:hover {
+  /* Intentionally empty — Figma has no hover state */
+}
+
+/* Active: no visual change per source */
+.ds-link:active {
+  /* Intentionally empty — Figma has no active state */
+}
+
+/* Disabled: grey text, no underline */
+.ds-link--disabled,
+.ds-link--disabled:hover {
+  color: var(--color-text-disabled);
+  text-decoration: none;
+  cursor: not-allowed;
+}
+
+/* Icon (keyboard arrow right) — only for Medium Subtle Link */
+.ds-link__icon {
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+/* External link icon — kept from original for backwards compatibility */
+.ds-link__external {
+  flex: none;
+}
+
+.ds-link__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,110 @@
+/* Toggle — semantic/layout 토큰만 참조한다. */
+/* Figma 234:4190 "Toggle" (48x32) + Figma 218:1869 "Toggle with Labels" */
+.ds-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 4);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  line-height: normal;
+  color: var(--color-text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.ds-toggle--with-label {
+  min-width: 156px;
+}
+
+.ds-toggle__text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+}
+
+.ds-toggle__label {
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text);
+}
+
+.ds-toggle__description {
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-neutral-08);
+}
+
+.ds-toggle__track {
+  position: relative;
+  flex: none;
+  width: calc(var(--spacing) * 12);
+  height: calc(var(--spacing) * 8);
+  border-radius: var(--radius-full);
+  background: var(--color-neutral-06);
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+
+.ds-toggle__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(var(--spacing) * 7);
+  height: calc(var(--spacing) * 7);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.ds-toggle--checked .ds-toggle__track {
+  background: var(--color-primary);
+}
+
+.ds-toggle--checked .ds-toggle__thumb {
+  transform: translateX(calc(var(--spacing) * 4));
+}
+
+.ds-toggle--sm .ds-toggle__track {
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 4);
+}
+
+.ds-toggle--sm .ds-toggle__thumb {
+  top: 2px;
+  left: 2px;
+  width: calc(var(--spacing) * 3);
+  height: calc(var(--spacing) * 3);
+}
+
+.ds-toggle--sm.ds-toggle--checked .ds-toggle__thumb {
+  transform: translateX(calc(var(--spacing) * 4));
+}
+
+.ds-toggle:hover:not(:disabled) .ds-toggle__track {
+  background: var(--color-neutral-07);
+}
+
+.ds-toggle--checked:hover:not(:disabled) .ds-toggle__track {
+  background: var(--color-primary-hover);
+}
+
+.ds-toggle:focus-visible {
+  outline: none;
+}
+
+.ds-toggle:focus-visible .ds-toggle__track {
+  outline: var(--border-width-thick) solid var(--color-focus-ring);
+  outline-offset: var(--border-width-thick);
+}
+
+.ds-toggle:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-toggle:disabled .ds-toggle__track {
+  background: var(--color-surface-disabled);
+}
