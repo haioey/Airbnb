@@ -13,33 +13,45 @@
 }
 
 .ds-textinput__field {
-  min-height: calc(var(--spacing) * 8);
-  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  min-height: 52px;
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 3);
   border: var(--border-width-thin) solid var(--color-border-strong);
   border-radius: var(--radius-md);
-  background: var(--color-surface-raised);
+  background: var(--color-surface);
   color: inherit;
   font: inherit;
-  font-size: var(--text-body-2);
+  font-size: var(--text-body-1);
+}
+
+.ds-textinput__field::placeholder {
+  color: var(--color-text-secondary);
 }
 
 .ds-textinput__field:hover:not(:disabled) { border-color: var(--color-primary); }
 
 .ds-textinput__field:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  border-width: var(--border-width-thick);
+  border-color: var(--color-focus-ring);
+  outline: none;
 }
 
 .ds-textinput__field:disabled {
   color: var(--color-text-disabled);
-  background: var(--color-surface);
+  background: var(--color-bg);
   cursor: not-allowed;
 }
 
-/* 오류는 색만이 아니라 테두리 두께로도 구분된다. */
+/* Error state matching Figma 208:2159 */
 .ds-textinput__field[aria-invalid="true"] {
+  background: var(--color-error-01);
   border-color: var(--color-danger);
+  border-width: var(--border-width-thin);
+}
+
+.ds-textinput__field[aria-invalid="true"]:focus-visible {
+  background: var(--color-surface);
   border-width: var(--border-width-thick);
+  border-color: var(--color-danger);
 }
 
 .ds-textinput__help { font-size: var(--text-body-2); color: var(--color-text-secondary); }

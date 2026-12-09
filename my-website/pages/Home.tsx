@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Button } from "@/components/Button";
 import { Card, CardStarIcon } from "@/components/Card";
+import { Chips } from "@/components/Chips";
+import { DropDownOpen } from "@/components/DropDown";
 import { Link } from "@/components/Link";
 import heroBeachVilla from "../../my-assets/images/hero-beach-villa.png";
 import logoWhite from "../../my-assets/images/Airbnb-logo-White.png";
@@ -98,6 +100,8 @@ export default function Home() {
   const [activeFilter, setActiveFilter] = useState("Hotels");
   const [activeGetawayTab, setActiveGetawayTab] = useState("Popular");
   const [savedIds, setSavedIds] = useState<number[]>([]);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
 
   const toggleSave = (id: number) => {
     setSavedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -114,16 +118,34 @@ export default function Home() {
           <a href="/" onClick={(e) => { e.preventDefault(); window.location.assign("/"); }}>
             <img src={logoWhite} alt="airbnb" className="home-hero__logo" />
           </a>
-          <div className="home-hero__actions">
+          <div className="home-hero__actions" style={{ position: "relative" }}>
             <button type="button" className="home-hero__host">Become a Host</button>
-            <button type="button" className="home-hero__globe" aria-label="Language">
+            <button
+              type="button"
+              className="home-hero__globe"
+              aria-label="Language"
+              aria-expanded={langOpen}
+              onClick={() => {
+                setLangOpen((v) => !v);
+                setMenuOpen(false);
+              }}
+            >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                 <circle cx="8" cy="8" r="6.5" />
                 <ellipse cx="8" cy="8" rx="3" ry="6.5" />
                 <path d="M1.5 8h13" />
               </svg>
             </button>
-            <button type="button" className="home-hero__profile" aria-label="Account menu">
+            <button
+              type="button"
+              className="home-hero__profile"
+              aria-label="Account menu"
+              aria-expanded={menuOpen}
+              onClick={() => {
+                setMenuOpen((v) => !v);
+                setLangOpen(false);
+              }}
+            >
               <svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
                 <path d="M1 1h12M1 5h12M1 9h12" />
               </svg>
@@ -135,6 +157,21 @@ export default function Home() {
                 <span className="home-hero__dot" aria-hidden="true" />
               </span>
             </button>
+            {menuOpen && (
+              <div style={{ position: "absolute", top: 48, right: 0, zIndex: 30 }}>
+                <DropDownOpen onAction={() => setMenuOpen(false)} />
+              </div>
+            )}
+            {langOpen && (
+              <div className="home-lang-popover" role="menu">
+                <button type="button" className="ds-drop-down-open__item ds-drop-down-open__item--bold" onClick={() => setLangOpen(false)}>
+                  English (US) · ₩ KRW
+                </button>
+                <button type="button" className="ds-drop-down-open__item" onClick={() => setLangOpen(false)}>
+                  한국어 · ₩ KRW
+                </button>
+              </div>
+            )}
           </div>
         </header>
 
@@ -219,17 +256,14 @@ export default function Home() {
           <h2 className="home-serif home-seoul__title">Stay in Seoul</h2>
           <div className="home-seoul__filters">
             {FILTER_OPTIONS.map((opt) => (
-              <button
+              <Chips
                 key={opt}
-                type="button"
-                className={`home-filter-pill ${activeFilter === opt ? "home-filter-pill--active" : ""}`}
+                selected={activeFilter === opt}
+                className="home-filter-chip"
                 onClick={() => setActiveFilter(opt)}
               >
-                <span>{opt}</span>
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M4 6l4 4 4-4" />
-                </svg>
-              </button>
+                {opt}
+              </Chips>
             ))}
             <Button variant="primary" size="s" className="home-pill-cta">
               Discover

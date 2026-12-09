@@ -1,12 +1,17 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, userEvent, within } from "@storybook/test";
-import { DropDown } from "./DropDown";
+import { DropDown, DropDownMenu, DropDownOpen } from "./DropDown";
 
 const meta = {
   title: "Components/DropDown",
   component: DropDown,
   parameters: {
     layout: "centered",
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/IQHZXtZVyTnT2kGpsUsgGm/?node-id=233-1865",
+    },
   },
   tags: ["autodocs"],
   args: {
@@ -16,6 +21,15 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+const CcIcon = () => (
+  <svg viewBox="0 0 42 31" width="40" height="29" aria-hidden focusable="false">
+    <rect x="1" y="1" width="40" height="29" rx="2" strokeWidth="2" stroke="var(--color-border-strong)" fill="none" />
+    <line x1="2" y1="7" x2="40" y2="7" strokeWidth="2" stroke="var(--color-border-strong)" />
+    <circle cx="32" cy="25" r="1" fill="var(--color-border-strong)" />
+    <circle cx="36" cy="25" r="1" fill="var(--color-border-strong)" />
+  </svg>
+);
 
 export const Default: Story = {
   args: {
@@ -39,14 +53,7 @@ export const WithLabel: Story = {
 
 export const WithLeftIcon: Story = {
   args: {
-    leftIcon: (
-      <svg viewBox="0 0 42 31" width="40" height="29" aria-hidden focusable="false">
-        <rect x="1" y="1" width="40" height="29" rx="2" strokeWidth="2" stroke="#B0B0B0" fill="none" />
-        <line x1="2" y1="7" x2="40" y2="7" strokeWidth="2" stroke="#B0B0B0" />
-        <circle cx="32" cy="25" r="1" fill="#B0B0B0" />
-        <circle cx="36" cy="25" r="1" fill="#B0B0B0" />
-      </svg>
-    ),
+    leftIcon: <CcIcon />,
     children: "Placeholder text",
   },
 };
@@ -54,14 +61,7 @@ export const WithLeftIcon: Story = {
 export const WithLabelAndIcon: Story = {
   args: {
     label: "Label",
-    leftIcon: (
-      <svg viewBox="0 0 42 31" width="40" height="29" aria-hidden focusable="false">
-        <rect x="1" y="1" width="40" height="29" rx="2" strokeWidth="2" stroke="#B0B0B0" fill="none" />
-        <line x1="2" y1="7" x2="40" y2="7" strokeWidth="2" stroke="#B0B0B0" />
-        <circle cx="32" cy="25" r="1" fill="#B0B0B0" />
-        <circle cx="36" cy="25" r="1" fill="#B0B0B0" />
-      </svg>
-    ),
+    leftIcon: <CcIcon />,
     children: "Placeholder text",
   },
 };
@@ -73,33 +73,26 @@ export const Loading: Story = {
   },
 };
 
-export const LoadingWithIcon: Story = {
-  args: {
-    loading: true,
-    leftIcon: (
-      <svg viewBox="0 0 42 31" width="40" height="29" aria-hidden focusable="false">
-        <rect x="1" y="1" width="40" height="29" rx="2" strokeWidth="2" stroke="#B0B0B0" fill="none" />
-        <line x1="2" y1="7" x2="40" y2="7" strokeWidth="2" stroke="#B0B0B0" />
-        <circle cx="32" cy="25" r="1" fill="#B0B0B0" />
-        <circle cx="36" cy="25" r="1" fill="#B0B0B0" />
-      </svg>
-    ),
-    children: "Placeholder text",
+/** Figma 233:1943 "Menu / Open" */
+export const MenuOpen: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => {
+    const [selected, setSelected] = useState("1");
+    return (
+      <DropDownMenu
+        items={[
+          { id: "1", label: "Placeholder text", leftIcon: <CcIcon />, selected: selected === "1" },
+          { id: "2", label: "Placeholder text", leftIcon: <CcIcon />, selected: selected === "2" },
+          { id: "3", label: "Placeholder text", leftIcon: <CcIcon />, selected: selected === "3" },
+        ]}
+        onSelectItem={setSelected}
+      />
+    );
   },
 };
 
-export const AllVariants: Story = {
-  render: () => (
-    <div style={{ display: "flex", flexDirection: "column", gap: "16px", width: "520px" }}>
-      <DropDown>Default</DropDown>
-      <DropDown label="With Label">Placeholder text</DropDown>
-      <DropDown leftIcon={<svg viewBox="0 0 42 31" width="40" height="29"><rect x="1" y="1" width="40" height="29" rx="2" strokeWidth="2" stroke="#B0B0B0" fill="none" /></svg>}>
-        With Icon
-      </DropDown>
-      <DropDown label="Label" leftIcon={<svg viewBox="0 0 42 31" width="40" height="29"><rect x="1" y="1" width="40" height="29" rx="2" strokeWidth="2" stroke="#B0B0B0" fill="none" /></svg>}>
-        Label + Icon
-      </DropDown>
-      <DropDown loading>Loading</DropDown>
-    </div>
-  ),
+/** Figma 237:2184 "Drop down / Open" */
+export const AccountMenuOpen: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => <DropDownOpen onAction={fn()} />,
 };

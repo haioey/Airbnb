@@ -371,6 +371,25 @@
   align-items: center;
 }
 
+.home-lang-popover {
+  position: absolute;
+  top: 48px;
+  right: 88px;
+  width: 190px;
+  background: var(--color-surface);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  padding: 8px 0;
+  z-index: 30;
+}
+
+.home-filter-chip {
+  width: 100%;
+  height: 52px !important;
+  border-radius: 13px !important;
+  justify-content: center;
+}
+
 .home-filter-pill {
   height: 52px;
   padding: 0 20px;

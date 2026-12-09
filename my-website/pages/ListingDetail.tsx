@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Button } from "@/components/Button";
 import { Card, CardStarIcon } from "@/components/Card";
+import { DropDownOpen } from "@/components/DropDown";
 import { Link } from "@/components/Link";
 import { Navigation } from "@/components/Navigation";
 import logoDark from "../../my-assets/images/airbnb-logo-dark.png";
@@ -28,20 +30,59 @@ const FEATURES = [
 ];
 
 export default function ListingDetail() {
+  const [galleryOpen, setGalleryOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div className="detail-page">
-      <Navigation
-        variant="main"
-        brand={
-          <a href="/" onClick={(e) => { e.preventDefault(); window.location.assign("/"); }}>
-            <img src={logoDark} alt="airbnb" style={{ height: 32, width: "auto", objectFit: "contain", display: "block" }} />
-          </a>
-        }
-      />
+      <div style={{ position: "relative" }}>
+        <Navigation
+          variant="main"
+          brand={
+            <a href="/" onClick={(e) => { e.preventDefault(); window.location.assign("/"); }}>
+              <img src={logoDark} alt="airbnb" style={{ height: 32, width: "auto", objectFit: "contain", display: "block" }} />
+            </a>
+          }
+          actions={
+            <>
+              <button type="button" className="ds-navigation__host">Become a Host</button>
+              <button type="button" className="ds-navigation__globe" aria-label="Language">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+                  <circle cx="8" cy="8" r="6.5" />
+                  <ellipse cx="8" cy="8" rx="3" ry="6.5" />
+                  <path d="M1.5 8h13" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                className="ds-navigation__profile"
+                aria-label="Account menu"
+                onClick={() => setMenuOpen((v) => !v)}
+              >
+                <svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+                  <path d="M1 1h12M1 5h12M1 9h12" />
+                </svg>
+                <span className="ds-navigation__avatar">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <circle cx="8" cy="5.5" r="2.5" />
+                    <path d="M3 13.5c0-2.5 2.2-4 5-4s5 1.5 5 4" />
+                  </svg>
+                  <span className="ds-navigation__status-dot" aria-hidden="true" />
+                </span>
+              </button>
+            </>
+          }
+        />
+        {menuOpen && (
+          <div style={{ position: "absolute", top: 72, right: 40, zIndex: 30 }}>
+            <DropDownOpen onAction={() => setMenuOpen(false)} />
+          </div>
+        )}
+      </div>
 
       <main className="detail-container">
         {/* 5-Photo Collage Gallery */}
-        <section className="detail-gallery" aria-label="Listing photos">
+        <section className="detail-gallery" aria-label="Listing photos" style={{ cursor: "pointer" }} onClick={() => setGalleryOpen(true)}>
           <img src={detailMain} alt="Kalani's guesthouse main interior" className="detail-gallery__main" />
           <div className="detail-gallery__grid">
             <img src={detailSub1} alt="Living room" className="detail-gallery__sub" />
@@ -49,9 +90,17 @@ export default function ListingDetail() {
             <img src={detailSub3} alt="Kitchenette" className="detail-gallery__sub" />
             <img src={detailSub4} alt="Lounge area" className="detail-gallery__sub" />
           </div>
-          <button type="button" className="detail-gallery__all-btn">
+          <Button
+            variant="secondary"
+            size="s"
+            className="detail-gallery__all-btn"
+            onClick={(e) => {
+              e.stopPropagation();
+              setGalleryOpen(true);
+            }}
+          >
             Show all photos
-          </button>
+          </Button>
         </section>
 
         {/* 2-Column Content + Reservation Card */}
@@ -228,6 +277,21 @@ export default function ListingDetail() {
           </div>
         </div>
       </footer>
+      {galleryOpen && (
+        <div className="detail-modal-backdrop" role="dialog" aria-modal="true" aria-label="Photo gallery" onClick={() => setGalleryOpen(false)}>
+          <div className="detail-modal" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <strong style={{ fontSize: 18 }}>All Photos (5)</strong>
+              <Button variant="tertiary" size="s" onClick={() => setGalleryOpen(false)}>Close</Button>
+            </div>
+            <div className="detail-modal__photos">
+              {[detailMain, detailSub1, detailSub2, detailSub3, detailSub4].map((src, i) => (
+                <img key={i} src={src} alt={`Listing photo ${i + 1}`} style={{ width: "100%", borderRadius: 12, objectFit: "cover", maxHeight: 360 }} />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

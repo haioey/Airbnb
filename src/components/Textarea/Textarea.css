@@ -8,26 +8,33 @@
 }
 
 .ds-textarea__label {
-  font-size: var(--text-body-2);
-  color: var(--color-text-secondary);
+  font-size: var(--text-type-body-copy-18pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  color: var(--color-text);
+  margin-bottom: calc(var(--spacing) * 2);
 }
 
 .ds-textarea__field {
-  min-height: calc(var(--spacing) * 8);
-  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  min-height: 126px;
+  padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3);
   border: var(--border-width-thin) solid var(--color-border-strong);
   border-radius: var(--radius-md);
-  background: var(--color-surface-raised);
+  background: var(--color-surface);
   color: inherit;
   font: inherit;
-  font-size: var(--text-body-2);
+  font-size: var(--text-body-1);
+}
+
+.ds-textarea__field::placeholder {
+  color: var(--color-text-secondary);
 }
 
 .ds-textarea__field:hover:not(:disabled) { border-color: var(--color-primary); }
 
 .ds-textarea__field:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  border-width: var(--border-width-thick);
+  border-color: var(--color-focus-ring);
+  outline: none;
 }
 
 .ds-textarea__field:disabled {

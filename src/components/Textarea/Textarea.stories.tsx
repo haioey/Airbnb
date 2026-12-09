@@ -11,8 +11,12 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     layout: "centered",
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/IQHZXtZVyTnT2kGpsUsgGm/?node-id=208-2718",
+    },
   },
-  args: { label: "Reason for change", placeholder: "A note for reviewers", helperText: "Saved together with the lock diff", rows: 3, size: "md", invalid: false },
+  args: { label: "Message the host", placeholder: "Optional placeholder text", helperText: "", rows: 4, size: "md", invalid: false },
   argTypes: {
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     helperText: { control: "text" },
@@ -40,7 +44,15 @@ export const Lg: Story = {
   args: { size: "lg" },
 };
 
-export const Invalid: Story = { args: { invalid: true } };
+export const Invalid: Story = { args: { invalid: true, helperText: "Please enter a message" } };
+
+export const MessageTheHost: Story = {
+  args: {
+    label: "Message the host",
+    placeholder: "Optional placeholder text",
+    style: { width: 661, maxWidth: "100%" },
+  },
+};
 
 /** Every Figma variant side by side, to compare with Figma — Size. */
 export const Matrix: Story = {
