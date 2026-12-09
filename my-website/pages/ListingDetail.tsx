@@ -28,15 +28,58 @@ const FEATURES = [
   { icon: iconHost, title: "Hosted by 준구", desc: "Superhost · 6 years hosting" },
 ];
 
+const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+const MONTH_NAMES = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+function formatSlashDate(iso: string) {
+  if (!iso) return "Add date";
+  const [y = 2025, m = 1, d = 1] = iso.split("-").map(Number);
+  return `${m}/${d}/${y}`;
+}
+
+function toIso(year: number, month: number, day: number) {
+  return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+function buildMonthCells(year: number, month: number) {
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const cells: (number | null)[] = Array(firstDay).fill(null);
+  for (let d = 1; d <= daysInMonth; d++) cells.push(d);
+  return cells;
+}
+
 export default function ListingDetail() {
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [checkIn, setCheckIn] = useState("2025-02-06");
   const [checkOut, setCheckOut] = useState("2025-02-11");
+  const [calOpen, setCalOpen] = useState(false);
+  const [viewYear, setViewYear] = useState(2025);
+  const [viewMonth, setViewMonth] = useState(1);
 
-  const nights = Math.max(
-    1,
-    Math.round((new Date(checkOut).getTime() - new Date(checkIn).getTime()) / (1000 * 60 * 60 * 24)) || 1,
-  );
+  const handleDayClick = (iso: string) => {
+    if (!checkIn || (checkIn && checkOut) || iso <= checkIn) {
+      setCheckIn(iso);
+      setCheckOut("");
+    } else {
+      setCheckOut(iso);
+      setCalOpen(false);
+    }
+  };
+
+  const shiftMonth = (delta: number) => {
+    const d = new Date(viewYear, viewMonth + delta, 1);
+    setViewYear(d.getFullYear());
+    setViewMonth(d.getMonth());
+  };
+
+  const nights =
+    checkIn && checkOut
+      ? Math.max(1, Math.round((new Date(checkOut).getTime() - new Date(checkIn).getTime()) / (1000 * 60 * 60 * 24)))
+      : 1;
   const subtotal = 500 * nights;
   const discount = 300;
   const cleaning = 200;
@@ -181,32 +224,82 @@ export default function ListingDetail() {
                 <span className="ds-card__rating"><CardStarIcon /> 4.99 · 337 reviews</span>
               </div>
 
-              <div className="ds-card__picker">
-                <div className="ds-card__picker-grid">
-                  <label className="ds-card__picker-cell" style={{ cursor: "pointer" }}>
-                    <span className="ds-card__picker-label">CHECK-IN</span>
-                    <input
-                      type="date"
-                      className="detail-date-input"
-                      value={checkIn}
-                      onChange={(e) => setCheckIn(e.target.value)}
-                    />
-                  </label>
-                  <label className="ds-card__picker-cell" style={{ cursor: "pointer" }}>
-                    <span className="ds-card__picker-label">CHECKOUT</span>
-                    <input
-                      type="date"
-                      className="detail-date-input"
-                      value={checkOut}
-                      min={checkIn}
-                      onChange={(e) => setCheckOut(e.target.value)}
-                    />
-                  </label>
+              <div className="detail-picker-wrap">
+                <div className="ds-card__picker">
+                  <div className="ds-card__picker-grid">
+                    <button
+                      type="button"
+                      className="ds-card__picker-cell"
+                      style={{ background: "transparent", border: 0, textAlign: "left", cursor: "pointer" }}
+                      onClick={() => setCalOpen((v) => !v)}
+                    >
+                      <span className="ds-card__picker-label">CHECK-IN</span>
+                      <span className="ds-card__picker-value">{formatSlashDate(checkIn)}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="ds-card__picker-cell"
+                      style={{ background: "transparent", borderTop: 0, borderRight: 0, borderBottom: 0, textAlign: "left", cursor: "pointer" }}
+                      onClick={() => setCalOpen((v) => !v)}
+                    >
+                      <span className="ds-card__picker-label">CHECKOUT</span>
+                      <span className="ds-card__picker-value">{formatSlashDate(checkOut)}</span>
+                    </button>
+                  </div>
+                  <div className="ds-card__picker-cell">
+                    <span className="ds-card__picker-label">GUESTS</span>
+                    <span className="ds-card__picker-value">1 guest</span>
+                  </div>
                 </div>
-                <div className="ds-card__picker-cell">
-                  <span className="ds-card__picker-label">GUESTS</span>
-                  <span className="ds-card__picker-value">1 guest</span>
-                </div>
+
+                {calOpen && (
+                  <div className="detail-cal-popover" role="dialog" aria-label="Select check-in and check-out dates">
+                    <div className="detail-cal__head">
+                      <button type="button" className="detail-cal__nav" aria-label="Previous month" onClick={() => shiftMonth(-1)}>
+                        ‹
+                      </button>
+                      <h4 className="detail-cal__title">
+                        {MONTH_NAMES[viewMonth]} {viewYear}
+                      </h4>
+                      <button type="button" className="detail-cal__nav" aria-label="Next month" onClick={() => shiftMonth(1)}>
+                        ›
+                      </button>
+                    </div>
+                    <div className="detail-cal__grid">
+                      {WEEKDAYS.map((w) => (
+                        <span key={w} className="detail-cal__weekday">{w}</span>
+                      ))}
+                    </div>
+                    <div className="detail-cal__grid">
+                      {buildMonthCells(viewYear, viewMonth).map((day, idx) => {
+                        if (!day) return <div key={`e-${idx}`} className="detail-cal__cell" />;
+                        const iso = toIso(viewYear, viewMonth, day);
+                        const isStart = iso === checkIn;
+                        const isEnd = iso === checkOut;
+                        const inRange = Boolean(checkIn && checkOut && iso > checkIn && iso < checkOut);
+                        const cls = [
+                          "detail-cal__cell",
+                          inRange && "detail-cal__cell--in-range",
+                          isStart && checkOut && "detail-cal__cell--start",
+                          isEnd && checkIn && "detail-cal__cell--end",
+                        ]
+                          .filter(Boolean)
+                          .join(" ");
+                        return (
+                          <div key={iso} className={cls}>
+                            <button
+                              type="button"
+                              className={`detail-cal__day ${isStart || isEnd ? "detail-cal__day--selected" : ""}`}
+                              onClick={() => handleDayClick(iso)}
+                            >
+                              {day}
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
               </div>
 
               <Button

@@ -4,7 +4,6 @@ import { Card, CardStarIcon } from "@/components/Card";
 import { IconButton } from "@/components/IconButton";
 import { Link } from "@/components/Link";
 import { RadioButton } from "@/components/RadioButton";
-import { TextInput } from "@/components/TextInput";
 import logoDark from "../../my-assets/images/airbnb-logo-dark.png";
 import stayThumb from "../../my-assets/images/booking-stay-thumb.png";
 import "./Home.css";
@@ -13,10 +12,6 @@ import "./BookingConfirmation.css";
 export default function BookingConfirmation() {
   const [payOption, setPayOption] = useState("now");
   const [confirmed, setConfirmed] = useState(false);
-  const [editingDates, setEditingDates] = useState(false);
-  const [editingGuests, setEditingGuests] = useState(false);
-  const [dates, setDates] = useState("22–24 Jan 2027");
-  const [guests, setGuests] = useState("1 adult");
 
   return (
     <div className="booking-page">
@@ -130,30 +125,22 @@ export default function BookingConfirmation() {
               </div>
 
               <div className="booking-row">
-                <div style={{ flex: 1 }}>
+                <div>
                   <strong style={{ fontSize: 14, display: "block" }}>Dates</strong>
-                  {editingDates ? (
-                    <TextInput value={dates} onChange={(e) => setDates(e.target.value)} size="sm" style={{ marginTop: 6 }} />
-                  ) : (
-                    <span className="booking-stay-meta">{dates}</span>
-                  )}
+                  <span className="booking-stay-meta">22–24 Jan 2027</span>
                 </div>
-                <Button variant="tertiary" size="s" className="booking-change-btn" onClick={() => setEditingDates((v) => !v)}>
-                  {editingDates ? "Save" : "Change"}
+                <Button variant="tertiary" size="s" className="booking-change-btn">
+                  Change
                 </Button>
               </div>
 
               <div className="booking-row">
-                <div style={{ flex: 1 }}>
+                <div>
                   <strong style={{ fontSize: 14, display: "block" }}>Guests</strong>
-                  {editingGuests ? (
-                    <TextInput value={guests} onChange={(e) => setGuests(e.target.value)} size="sm" style={{ marginTop: 6 }} />
-                  ) : (
-                    <span className="booking-stay-meta">{guests}</span>
-                  )}
+                  <span className="booking-stay-meta">1 adult</span>
                 </div>
-                <Button variant="tertiary" size="s" className="booking-change-btn" onClick={() => setEditingGuests((v) => !v)}>
-                  {editingGuests ? "Save" : "Change"}
+                <Button variant="tertiary" size="s" className="booking-change-btn">
+                  Change
                 </Button>
               </div>
 
