@@ -94,16 +94,67 @@ const FOOTER_COLS = [
   },
 ];
 
+const FLEX_OPTIONS = ["Exact dates", "± 1 day", "± 2 days", "± 3 days", "± 7 days"];
+const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+const MONTH_NAMES = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+function formatShortDate(iso: string) {
+  if (!iso) return "";
+  const [, m = 1, d = 1] = iso.split("-").map(Number);
+  return `${(MONTH_NAMES[m - 1] ?? "Jan").slice(0, 3)} ${d}`;
+}
+
+function toIso(year: number, month: number, day: number) {
+  return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+function buildMonthCells(year: number, month: number) {
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const cells: (number | null)[] = Array(firstDay).fill(null);
+  for (let d = 1; d <= daysInMonth; d++) cells.push(d);
+  return cells;
+}
+
 export default function Home() {
   const [activeService, setActiveService] = useState("all");
   const [activeFilter, setActiveFilter] = useState("Hotels");
   const [activeGetawayTab, setActiveGetawayTab] = useState("Popular");
   const [savedIds, setSavedIds] = useState<number[]>([]);
   const [where, setWhere] = useState("");
-  const [checkIn, setCheckIn] = useState("");
-  const [checkOut, setCheckOut] = useState("");
+  const [checkIn, setCheckIn] = useState("2026-01-19");
+  const [checkOut, setCheckOut] = useState("2026-01-27");
+  const [calOpen, setCalOpen] = useState(false);
+  const [calMode, setCalMode] = useState<"dates" | "flexible">("dates");
+  const [flexOption, setFlexOption] = useState("Exact dates");
+  const [viewYear, setViewYear] = useState(2026);
+  const [viewMonth, setViewMonth] = useState(0);
   const [guests, setGuests] = useState(1);
   const [whoOpen, setWhoOpen] = useState(false);
+
+  const handleDayClick = (iso: string) => {
+    if (!checkIn || (checkIn && checkOut) || iso <= checkIn) {
+      setCheckIn(iso);
+      setCheckOut("");
+    } else {
+      setCheckOut(iso);
+    }
+  };
+
+  const shiftMonth = (delta: number) => {
+    const d = new Date(viewYear, viewMonth + delta, 1);
+    setViewYear(d.getFullYear());
+    setViewMonth(d.getMonth());
+  };
+
+  const rightDate = new Date(viewYear, viewMonth + 1, 1);
+  const months = [
+    { year: viewYear, month: viewMonth },
+    { year: rightDate.getFullYear(), month: rightDate.getMonth() },
+  ];
 
   const toggleSave = (id: number) => {
     setSavedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -157,37 +208,157 @@ export default function Home() {
                 onChange={(e) => setWhere(e.target.value)}
               />
             </label>
-            <label className="home-hero__seg">
+            <button
+              type="button"
+              className="home-hero__seg"
+              onClick={() => {
+                setCalOpen((v) => !v);
+                setWhoOpen(false);
+              }}
+            >
               <span className="home-hero__seg-label">Check-in</span>
-              <input
-                type="date"
-                className="home-hero__input"
-                value={checkIn}
-                onChange={(e) => setCheckIn(e.target.value)}
-              />
-            </label>
-            <label className="home-hero__seg">
+              <span className="home-hero__seg-placeholder">
+                {checkIn ? formatShortDate(checkIn) : "Add dates"}
+              </span>
+            </button>
+            <button
+              type="button"
+              className="home-hero__seg"
+              onClick={() => {
+                setCalOpen((v) => !v);
+                setWhoOpen(false);
+              }}
+            >
               <span className="home-hero__seg-label">Check-out</span>
-              <input
-                type="date"
-                className="home-hero__input"
-                value={checkOut}
-                min={checkIn || undefined}
-                onChange={(e) => setCheckOut(e.target.value)}
-              />
-            </label>
-            <button type="button" className="home-hero__seg" onClick={() => setWhoOpen((v) => !v)}>
+              <span className="home-hero__seg-placeholder">
+                {checkOut ? formatShortDate(checkOut) : "Add dates"}
+              </span>
+            </button>
+            <button
+              type="button"
+              className="home-hero__seg"
+              onClick={() => {
+                setWhoOpen((v) => !v);
+                setCalOpen(false);
+              }}
+            >
               <span className="home-hero__seg-label">Who</span>
               <span className="home-hero__seg-placeholder">
                 {guests > 0 ? `${guests} ${guests === 1 ? "guest" : "guests"}` : "Add guests"}
               </span>
             </button>
-            <button type="button" className="home-hero__search-btn" aria-label="Search">
+            <button
+              type="button"
+              className="home-hero__search-btn"
+              aria-label="Search"
+              onClick={() => {
+                setCalOpen(false);
+                setWhoOpen(false);
+              }}
+            >
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <circle cx="7" cy="7" r="4.75" />
                 <path d="M10.5 10.5L14 14" />
               </svg>
             </button>
+
+            {calOpen && (
+              <div className="home-calendar-popover" role="dialog" aria-label="Select dates">
+                <div className="home-cal__top">
+                  <div className="home-cal__mode-switch">
+                    <button
+                      type="button"
+                      className={`home-cal__mode-btn ${calMode === "dates" ? "home-cal__mode-btn--active" : ""}`}
+                      onClick={() => setCalMode("dates")}
+                    >
+                      Choose dates
+                    </button>
+                    <button
+                      type="button"
+                      className={`home-cal__mode-btn ${calMode === "flexible" ? "home-cal__mode-btn--active" : ""}`}
+                      onClick={() => setCalMode("flexible")}
+                    >
+                      I&apos;m flexible
+                    </button>
+                  </div>
+                </div>
+
+                <div className="home-cal__months">
+                  {months.map(({ year, month }, idx) => (
+                    <div key={`${year}-${month}`}>
+                      <div className="home-cal__month-head">
+                        {idx === 0 ? (
+                          <button type="button" className="home-cal__nav-btn" aria-label="Previous month" onClick={() => shiftMonth(-1)}>
+                            ‹
+                          </button>
+                        ) : (
+                          <span style={{ width: 30 }} />
+                        )}
+                        <h4 className="home-cal__month-title">
+                          {MONTH_NAMES[month]} {year}
+                        </h4>
+                        {idx === 1 ? (
+                          <button type="button" className="home-cal__nav-btn" aria-label="Next month" onClick={() => shiftMonth(1)}>
+                            ›
+                          </button>
+                        ) : (
+                          <span style={{ width: 30 }} />
+                        )}
+                      </div>
+
+                      <div className="home-cal__weekdays">
+                        {WEEKDAYS.map((w) => (
+                          <span key={w} className="home-cal__weekday">{w}</span>
+                        ))}
+                      </div>
+
+                      <div className="home-cal__days">
+                        {buildMonthCells(year, month).map((day, cellIdx) => {
+                          if (!day) return <div key={`empty-${cellIdx}`} className="home-cal__day-cell" />;
+                          const iso = toIso(year, month, day);
+                          const isStart = iso === checkIn;
+                          const isEnd = iso === checkOut;
+                          const inRange = Boolean(checkIn && checkOut && iso > checkIn && iso < checkOut);
+                          const cellClasses = [
+                            "home-cal__day-cell",
+                            inRange && "home-cal__day-cell--in-range",
+                            isStart && checkOut && "home-cal__day-cell--start",
+                            isEnd && checkIn && "home-cal__day-cell--end",
+                          ]
+                            .filter(Boolean)
+                            .join(" ");
+                          return (
+                            <div key={iso} className={cellClasses}>
+                              <button
+                                type="button"
+                                className={`home-cal__day-btn ${isStart || isEnd ? "home-cal__day-btn--selected" : ""}`}
+                                onClick={() => handleDayClick(iso)}
+                              >
+                                {day}
+                              </button>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="home-cal__flex-row">
+                  {FLEX_OPTIONS.map((opt) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      className={`home-cal__flex-pill ${flexOption === opt ? "home-cal__flex-pill--active" : ""}`}
+                      onClick={() => setFlexOption(opt)}
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {whoOpen && (
               <div className="home-hero__who-popover">
                 <span style={{ fontSize: 14, fontWeight: 600 }}>Guests</span>
