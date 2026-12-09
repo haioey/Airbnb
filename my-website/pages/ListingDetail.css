@@ -266,7 +266,7 @@
 
 .detail-reserve-col {
   position: sticky;
-  top: 24px;
+  top: 100px;
   display: flex;
   flex-direction: column;
   gap: 16px;

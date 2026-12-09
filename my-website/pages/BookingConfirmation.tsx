@@ -11,12 +11,13 @@ import "./BookingConfirmation.css";
 
 export default function BookingConfirmation() {
   const [payOption, setPayOption] = useState("now");
+  const [confirmed, setConfirmed] = useState(false);
 
   return (
     <div className="booking-page">
       <header className="booking-nav">
         <a href="/" onClick={(e) => { e.preventDefault(); window.location.assign("/"); }}>
-          <img src={logoDark} alt="airbnb" style={{ height: 32, display: "block" }} />
+          <img src={logoDark} alt="airbnb" style={{ height: 32, width: "auto", objectFit: "contain", display: "block" }} />
         </a>
       </header>
 
@@ -42,7 +43,7 @@ export default function BookingConfirmation() {
             <Card className="booking-step-card">
               <h2 className="booking-step-title">1. Choose when to pay</h2>
               <div className="booking-pay-options">
-                <label className="booking-pay-row">
+                <label className={`booking-pay-row ${payOption === "now" ? "booking-pay-row--selected" : ""}`}>
                   <div>
                     <p className="booking-pay-label">Pay £340.91 now</p>
                   </div>
@@ -54,7 +55,7 @@ export default function BookingConfirmation() {
                   />
                 </label>
 
-                <label className="booking-pay-row">
+                <label className={`booking-pay-row ${payOption === "later" ? "booking-pay-row--selected" : ""}`}>
                   <div>
                     <p className="booking-pay-label">Pay £0 now</p>
                     <p className="booking-pay-sub">
@@ -70,7 +71,7 @@ export default function BookingConfirmation() {
                   />
                 </label>
 
-                <label className="booking-pay-row">
+                <label className={`booking-pay-row ${payOption === "klarna" ? "booking-pay-row--selected" : ""}`}>
                   <div>
                     <p className="booking-pay-label">Pay in 3 payments with Klarna</p>
                     <p className="booking-pay-sub">
@@ -87,7 +88,7 @@ export default function BookingConfirmation() {
                 </label>
               </div>
               <div className="booking-next-row">
-                <Button variant="primary" size="s" className="booking-next-btn">
+                <Button variant="primary" size="s" className="booking-next-btn" onClick={() => setConfirmed(true)}>
                   Next
                 </Button>
               </div>
@@ -183,6 +184,26 @@ export default function BookingConfirmation() {
           </div>
         </div>
       </footer>
+      {confirmed && (
+        <div className="booking-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="booking-confirmed-title">
+          <div className="booking-modal">
+            <h2 id="booking-confirmed-title" className="booking-modal__title">Reservation Confirmed</h2>
+            <p className="booking-modal__desc">
+              STAY 2572 · 22–24 Jan 2027 · Total £340.91
+              <br />
+              Confirmation code: <strong>XWPQXVP29D</strong>
+            </p>
+            <div style={{ display: "flex", gap: 12, justifyContent: "center", marginTop: 8 }}>
+              <Button variant="secondary" size="s" onClick={() => setConfirmed(false)}>
+                Close
+              </Button>
+              <Button variant="primary" size="s" onClick={() => window.location.assign("/")}>
+                Back to Home
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

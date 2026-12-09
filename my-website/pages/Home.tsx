@@ -97,6 +97,11 @@ export default function Home() {
   const [activeService, setActiveService] = useState("all");
   const [activeFilter, setActiveFilter] = useState("Hotels");
   const [activeGetawayTab, setActiveGetawayTab] = useState("Popular");
+  const [savedIds, setSavedIds] = useState<number[]>([]);
+
+  const toggleSave = (id: number) => {
+    setSavedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
 
   return (
     <div className="home-page">
@@ -106,7 +111,9 @@ export default function Home() {
         <div className="home-hero__scrim" />
 
         <header className="home-hero__nav">
-          <img src={logoWhite} alt="airbnb" className="home-hero__logo" />
+          <a href="/" onClick={(e) => { e.preventDefault(); window.location.assign("/"); }}>
+            <img src={logoWhite} alt="airbnb" className="home-hero__logo" />
+          </a>
           <div className="home-hero__actions">
             <button type="button" className="home-hero__host">Become a Host</button>
             <button type="button" className="home-hero__globe" aria-label="Language">
@@ -261,8 +268,25 @@ export default function Home() {
                 </div>
                 <div className="home-stay-card__media">
                   <img src={stay.img} alt={stay.location} className="home-stay-card__img" />
-                  <button type="button" className="home-stay-card__heart" aria-label="Save listing">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <button
+                    type="button"
+                    className="home-stay-card__heart"
+                    aria-label="Save listing"
+                    aria-pressed={savedIds.includes(stay.id)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleSave(stay.id);
+                    }}
+                  >
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill={savedIds.includes(stay.id) ? "currentColor" : "none"}
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      aria-hidden="true"
+                    >
                       <path d="M12 20.5s-7.5-4.7-9.6-9.2C1.1 8.4 2.7 5 6.2 4.6c2-.2 3.8.8 4.8 2.3 1-1.5 2.8-2.5 4.8-2.3 3.5.4 5.1 3.8 3.8 6.7-2.1 4.5-9.6 9.2-9.6 9.2z" />
                     </svg>
                   </button>

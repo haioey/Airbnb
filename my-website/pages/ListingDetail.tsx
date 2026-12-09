@@ -34,7 +34,7 @@ export default function ListingDetail() {
         variant="main"
         brand={
           <a href="/" onClick={(e) => { e.preventDefault(); window.location.assign("/"); }}>
-            <img src={logoDark} alt="airbnb" style={{ height: 32, display: "block" }} />
+            <img src={logoDark} alt="airbnb" style={{ height: 32, width: "auto", objectFit: "contain", display: "block" }} />
           </a>
         }
       />
