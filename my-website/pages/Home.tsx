@@ -231,7 +231,19 @@ export default function Home() {
 
           <div className="home-seoul__grid">
             {SEOUL_STAYS.map((stay) => (
-              <Card key={stay.id} className="home-stay-card">
+              <Card
+                key={stay.id}
+                className="home-stay-card"
+                role="link"
+                tabIndex={0}
+                onClick={() => window.location.assign("/listing")}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    window.location.assign("/listing");
+                  }
+                }}
+              >
                 <div className="home-stay-card__top">
                   <div>
                     <p className="home-stay-card__place">{stay.location}</p>
